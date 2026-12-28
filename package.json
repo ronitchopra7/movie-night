@@ -1,0 +1,28 @@
+{
+  "name": "nocturnal",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "smoke": "node scripts/smoke.cjs",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "node scripts/offline.cjs",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint src --max-warnings 0",
+    "offline": "node scripts/offline.cjs",
+    "test": "npm run offline && node scripts/test.mjs && node scripts/live-test.mjs && node scripts/reload-test.mjs && node scripts/fetch-test.mjs && node scripts/series-test.mjs"
+  },
+  "dependencies": {
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.2",
+    "next": "^16.0.10",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.50.0"
+  },
+  "type": "module"
+}
