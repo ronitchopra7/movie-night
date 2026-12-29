@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const script=fs.readFileSync('public/NOCTURNAL.html','utf8').split('</main><script>')[1].split('</script>')[0]
+const script=fs.readFileSync('public/NOCTURNE.html','utf8').split('</main><script>')[1].split('</script>')[0]
 const setup=script.slice(0,script.lastIndexOf("require('react-dom/client')"))
 const store=()=>{const values=new Map();return {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)}}
 global.window={scrollTo(){},addEventListener(){},removeEventListener(){},setTimeout:()=>1}

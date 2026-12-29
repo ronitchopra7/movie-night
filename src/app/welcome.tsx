@@ -8,7 +8,7 @@ export type Answers=Taste & {exclude:string[];seeds:number[]}
 const labels=['Movies','TV Shows','Anime','Manga','Manhwa','Light Novels','Games','Documentaries','Books','Manhua']
 const icons:Icon[]=['film','tv','star','book','book','book','game','camera','book','book']
 const genres=['Sci-Fi','Thriller','Mystery','Fantasy','Psychological','Romance','Slice of Life','Drama','Noir','Action','Horror','Comedy','Adventure','Crime','History','Animation','Family','Music','Sports','Strategy','RPG']
-const headings=['Welcome to Nocturnal.','What do you reach for?','Which genres pull you in?','Set the mood.','What stayed with you?']
+const headings=['Welcome to Nocturne.','What do you reach for?','Which genres pull you in?','Set the mood.','What stayed with you?']
 const copy=['Tell us what pulls you in, and we’ll curate tonight’s pick.','Choose as many as you like. You can still browse everything.','Pick your favourites, or leave it open.','Set a pace and a tone. The middle keeps both open.','Choose up to three favourites, or skip this step.']
 function flip<T>(arr:T[],value:T){return arr.includes(value)?arr.filter(x=>x!==value):[...arr,value]}
 export function Welcome({initial,retake,finish}:{initial:Answers;retake:boolean;finish:(a?:Answers)=>void}){
@@ -28,11 +28,11 @@ export function Welcome({initial,retake,finish}:{initial:Answers;retake:boolean;
   .filter((x,i,all):x is Title=>!!x&&all.findIndex(y=>y?.id===x.id)===i)
   .sort((x,y)=>Number(a.format.includes(y.format))-Number(a.format.includes(x.format)))
  return <main className={'welcome'+(step?' steps':'')+(leaving?' exiting':'')} style={{backgroundImage:'linear-gradient(90deg,#0c0a0ef7,#100c0fc9 50%,#140e1166),linear-gradient(0deg,#0c0a0f,transparent 65%),url('+picks[0].backdrop?.replace('/w1280/','/original/')+')'}}>
- <nav><strong>NOCTURNAL</strong><button onClick={()=>finish()}>{retake?'Cancel':'Skip for now'}</button></nav>
+ <nav><strong>NOCTURNE</strong><button onClick={()=>finish()}>{retake?'Cancel':'Skip for now'}</button></nav>
  <section key={step}>
  {step>0&&<div className="track"><span>YOUR TASTE &nbsp; / &nbsp; 0{step} OF 04</span><progress aria-label="Taste quiz progress" max={4} value={step}/></div>}
  {!step&&<div className="over">✦ &nbsp; YOUR PRIVATE CINEMA & LIBRARY</div>}
- <h1 tabIndex={-1} ref={top}>{step?headings[step]:<>Welcome to <i>Nocturnal.</i></>}</h1>
+ <h1 tabIndex={-1} ref={top}>{step?headings[step]:<>Welcome to <i>Nocturne.</i></>}</h1>
  <p>{copy[step]}</p>
  {step===1&&choices('format',formats)}
  {step===2&&choices('genre',genres)}
@@ -43,6 +43,6 @@ export function Welcome({initial,retake,finish}:{initial:Answers;retake:boolean;
  <h2>Not in the mood for</h2>{choices('exclude',avoid)}</>}
  {step===4&&<div className="favourites">{favourites.map(x=><button key={x.id} aria-pressed={a.seeds.includes(x.id)} disabled={a.seeds.length>=3&&!a.seeds.includes(x.id)} onClick={()=>set({...a,seeds:flip(a.seeds,x.id)})}><Picture x={x}/><span>{x.title}</span><small>{x.format}</small>{a.seeds.includes(x.id)&&<I n="check"/>}</button>)}</div>}
  <div className="quizActions">{step>0&&<button onClick={()=>go(step-1)}>← Back</button>}
- <button className="primary" disabled={leaving} onClick={()=>{if(step===4){leave(true);finish(a)}else go(step+1)}}>{leaving?'Tuning your lounge…':step===0?'Start':step===4?'Enter Nocturnal':'Continue'} <span aria-hidden="true">→</span></button></div>
+ <button className="primary" disabled={leaving} onClick={()=>{if(step===4){leave(true);finish(a)}else go(step+1)}}>{leaving?'Tuning your lounge…':step===0?'Start':step===4?'Enter Nocturne':'Continue'} <span aria-hidden="true">→</span></button></div>
  </section></main>
 }

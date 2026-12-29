@@ -87,7 +87,7 @@ const ReviewItem=memo(function ReviewItem({author,source,date,rating,scale,text}
 })
 export function Reviews({x,extra}:{x:Title;extra?:Title}){
  const live=extra?.community||[]
- const editorial=(x.reviews||[]).map((text,i)=>({text,author:'Nocturnal',source:'Editorial',rating:x.scores?.[i],scale:5,date:''}))
+ const editorial=(x.reviews||[]).map((text,i)=>({text,author:'Nocturne',source:'Editorial',rating:x.scores?.[i],scale:5,date:''}))
  const reviews=[...live,...(x.community||[]).filter(r=>!live.some(v=>v.text===r.text)),...editorial].slice(0,3)
  if(!reviews.length)return null
  return <section className="voices"><h3>Reviews</h3>

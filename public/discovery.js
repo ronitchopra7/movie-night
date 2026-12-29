@@ -91917,7 +91917,7 @@ const editionNotes = [
 for (const [id, story, a, b] of editionNotes) {
     const x = exports.catalog[id];
     x.story = story;
-    x.community = [a, b].map(text => ({ text, source: 'Editorial', author: 'Nocturnal', scale: 5 }));
+    x.community = [a, b].map(text => ({ text, source: 'Editorial', author: 'Nocturne', scale: 5 }));
 }
 // Append the supplemental screen archive after existing IDs to keep saved profiles stable.
 const reserve_json_1 = require("./reserve.json");
@@ -91933,7 +91933,7 @@ for (const row of reserve_json_1.default) {
         topic: titleTopics.get(title) || [], poster: path ? 'https://image.tmdb.org/t/p/w780' + path : 'https://images.metahub.space/poster/medium/' + imdb + '/img'
     });
 }
-// Editorial scores are Nocturnal selections, separate from provider votes.
+// Editorial scores are Nocturne selections, separate from provider votes.
 const newEditions = new Map();
 for (const x of exports.catalog)
     newEditions.set(x.format + normalize(x.title), x);
@@ -91943,7 +91943,7 @@ function selectEdition(format, title, year, tags, story, score, poster, extras =
     const x = existing && (existing.year === year || existing.year === '—' || !['Movie', 'TV Show', 'Documentary'].includes(format)) ? existing : exports.catalog[edition(format, title, year, [], story, {})];
     if (x.feature !== undefined)
         return x;
-    Object.assign(x, { year, genre: genre.split(','), mood: mood.split(','), topic: topic.split(','), story, poster, rating: score, sourceRating: { source: 'Nocturnal editorial', score, scale: 5 } }, extras);
+    Object.assign(x, { year, genre: genre.split(','), mood: mood.split(','), topic: topic.split(','), story, poster, rating: score, sourceRating: { source: 'Nocturne editorial', score, scale: 5 } }, extras);
     newEditions.set(format + normalize(title), x);
     return x;
 }
@@ -92094,7 +92094,7 @@ for (const [ids, a, b] of [
     [[31388, 128576], 'You can feel the changing momentum of a match in a single glance across the net.', 'The opposing teams have dreams just as vivid as the home side.']
 ]) {
     for (const id of ids)
-        exports.catalog[id].community = [a, b].map(text => ({ author: 'Nocturnal', text, source: 'Editorial', scale: 5 }));
+        exports.catalog[id].community = [a, b].map(text => ({ author: 'Nocturne', text, source: 'Editorial', scale: 5 }));
 }
 for (const x of exports.catalog) {
     if (x.genre.includes(x.length))

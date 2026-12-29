@@ -408,7 +408,7 @@ const editionNotes:[number,string,string,string][]=[
 for(const [id,story,a,b] of editionNotes){
  const x=catalog[id]
  x.story=story
- x.community=[a,b].map(text=>({text,source:'Editorial',author:'Nocturnal',scale:5}))
+ x.community=[a,b].map(text=>({text,source:'Editorial',author:'Nocturne',scale:5}))
 }
 // Append the supplemental screen archive after existing IDs to keep saved profiles stable.
 import reserve from './reserve.json' with {type:'json'}
@@ -424,7 +424,7 @@ for(const row of reserve){
   topic:titleTopics.get(title)||[],poster:path?'https://image.tmdb.org/t/p/w780'+path:'https://images.metahub.space/poster/medium/'+imdb+'/img'
  })
 }
-// Editorial scores are Nocturnal selections, separate from provider votes.
+// Editorial scores are Nocturne selections, separate from provider votes.
 const newEditions=new Map<string,Title>()
 for(const x of catalog)newEditions.set(x.format+normalize(x.title),x)
 function selectEdition(format:string,title:string,year:string,tags:string,story:string,score:number,poster:string,extras:Partial<Title>={}){
@@ -432,7 +432,7 @@ function selectEdition(format:string,title:string,year:string,tags:string,story:
  const existing=newEditions.get(format+normalize(title))
  const x=existing&&(existing.year===year||existing.year==='—'||!['Movie','TV Show','Documentary'].includes(format))?existing:catalog[edition(format,title,year,[],story,{})]
  if(x.feature!==undefined)return x
- Object.assign(x,{year,genre:genre.split(','),mood:mood.split(','),topic:topic.split(','),story,poster,rating:score,sourceRating:{source:'Nocturnal editorial',score,scale:5}},extras)
+ Object.assign(x,{year,genre:genre.split(','),mood:mood.split(','),topic:topic.split(','),story,poster,rating:score,sourceRating:{source:'Nocturne editorial',score,scale:5}},extras)
  newEditions.set(format+normalize(title),x)
  return x
 }
@@ -577,7 +577,7 @@ for(const [ids,a,b] of [
  [[29582,55920],'The walls make an entire world feel like a locked room.','Worth following closely. Small details gain weight as the horizon widens.'],
  [[31388,128576],'You can feel the changing momentum of a match in a single glance across the net.','The opposing teams have dreams just as vivid as the home side.']
 ] as const){
- for(const id of ids)catalog[id].community=[a,b].map(text=>({author:'Nocturnal',text,source:'Editorial',scale:5}))
+ for(const id of ids)catalog[id].community=[a,b].map(text=>({author:'Nocturne',text,source:'Editorial',scale:5}))
 }
 for(const x of catalog){
  if(x.genre.includes(x.length))x.length='—'

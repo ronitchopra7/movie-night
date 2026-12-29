@@ -19,7 +19,7 @@ assert(run({seeds:[4,5]}).every(x=>![4,5].includes(x.id)))
 assert(!run({exclude:['Laugh tracks']}).some(x=>x.id===33))
 assert(run({free:true,platform:['Netflix']}).length===0)
 assert(run({duration:['Short film']}).length>=2)
-const script=fs.readFileSync('public/NOCTURNAL.html','utf8').split('</main><script>')[1].split('</script>')[0]
+const script=fs.readFileSync('public/NOCTURNE.html','utf8').split('</main><script>')[1].split('</script>')[0]
 const render=new Function('render','React',script.slice(0,script.lastIndexOf("require('react-dom/client')"))+"require('react-dom/client');cache.react={exports:React};return render(require('react').createElement(require('page').default))")
 const html=render(renderToStaticMarkup,React)
 assert.equal(html.match(/class="poster"/g).length,32)
@@ -32,7 +32,7 @@ assert(run({format:['Book'],commitment:['Novella (<250 pages)']}).every(x=>parse
 assert(run({format:['Book'],edition:['Translated']}).length>=2)
 assert(run({platform:['Netflix']}).length>2500)
 assert(!fs.readdirSync('public').some(name=>name.endsWith('.webp')))
-assert(fs.readFileSync('public/index.html','utf8').includes('<title>Nocturnal</title>'))
+assert(fs.readFileSync('public/index.html','utf8').includes('<title>Nocturne</title>'))
 for(const format of formats){
  const unique=new Set(catalog.filter(x=>x.format===format).map(x=>x.title.toLowerCase()))
  assert(unique.size>=(format==='Manhua'?16:10000),format)

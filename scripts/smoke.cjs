@@ -22,16 +22,16 @@ async function run(){
    const body=Buffer.concat(chunks).toString()
    assert.equal(res.statusCode,200)
    if(url==='/'){
-    assert(body.includes('<title>Nocturnal</title>'))
+    assert(body.includes('<title>Nocturne</title>'))
     assert(body.includes('href="/favicon.svg"'))
-    assert(!body.includes('Welcome to Nocturnal'))
+    assert(!body.includes('Welcome to Nocturne'))
     assert(body.includes('aria-label="Media formats"'))
     assert(body.includes('aria-labelledby="drawer-title"'))
     for(const match of body.matchAll(/(?:href|src)="\/_next\/(static\/[^"?]+)[^"]*"/g))assert(fs.existsSync('.next/'+match[1]))
    }else assert(JSON.parse(body))
   }
   for(const file of ['favicon.svg','apple.png','discovery.js','manifest.webmanifest'])assert(fs.statSync('public/'+file).size)
-  assert.equal(JSON.parse(fs.readFileSync('public/manifest.webmanifest','utf8')).name,'Nocturnal')
+  assert.equal(JSON.parse(fs.readFileSync('public/manifest.webmanifest','utf8')).name,'Nocturne')
   assert.doesNotMatch(fs.readFileSync('README.md','utf8'),/npm run|localhost|deployment instructions/i)
   console.log('Production home, asset references, manifest, API routes and README passed.')
  }finally{await app.close()}

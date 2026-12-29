@@ -1,6 +1,6 @@
-# Nocturnal
+# Nocturne
 
-**Find something for tonight.** Nocturnal brings movies, TV shows, anime, manga, manhwa, manhua, light novels, books, games and documentaries into one late-night discovery space.
+**Find something for tonight.** Nocturne brings movies, TV shows, anime, manga, manhwa, manhua, light novels, books, games and documentaries into one late-night discovery space.
 
 ## Make it yours
 
